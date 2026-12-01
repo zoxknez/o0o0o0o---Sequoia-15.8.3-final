@@ -8,11 +8,9 @@
       heroSubtitle:
         "Pre-installed, tuned, and slimmed VMware Workstation image for both Intel and AMD CPUs. Boots through OpenCore 1.0.8 on unmodified VMware Workstation 17.6+ / 25H2 / 26.",
       metaSuffix: "compressed · {extracted} extracted",
-      btnMagnet: "Download via Magnet",
-      btnCopyMagnet: "Copy Magnet",
-      btnTorrent: "Download .torrent",
-      btnGdrive: "Google Drive Mirror",
-      btnPending: "Torrent / Download link coming soon",
+      btnDownload: "Download Archive",
+      btnCopyHash: "Copy SHA-256",
+      btnPending: "Download link coming soon",
       specCpuLabel: "Host Support",
       specCpuValue: "Intel & AMD x86-64",
       specLoginLabel: "Account / Password",
@@ -51,8 +49,6 @@
         ["Shared Folders:", "If VMware disables sharing after \"I copied it\", enable VM → Settings → Options → Shared Folders → Always enabled."],
         ["Apple ID:", "Generate your own unique SMBIOS values in EFI/OC/config.plist before signing into iCloud / iMessage."]
       ],
-      trackersSummary: "Working Public BitTorrent Trackers (24 live-tested)",
-      trackersHint: "Paste into qBittorrent / your client if re-seeding or adding trackers:",
       footerLeft: "o0o0o0o macOS Sequoia 15.8.3 (24H241) VMware VM",
       footerRight: "Requirements: VMware Workstation 17.6+, VT-x / AMD-V enabled, 16 GB+ host RAM recommended"
     },
@@ -64,11 +60,9 @@
       heroSubtitle:
         "Podešena, očišćena i smanjena VMware Workstation virtuelna mašina za Intel i AMD procesore. Pokreće se preko OpenCore 1.0.8 na neizmenjenom VMware Workstation 17.6+ / 25H2 / 26.",
       metaSuffix: "spakovano · {extracted} raspakovano",
-      btnMagnet: "Preuzmi preko Magnet-a",
-      btnCopyMagnet: "Kopiraj Magnet",
-      btnTorrent: "Preuzmi .torrent",
-      btnGdrive: "Google Drive mirror",
-      btnPending: "Torrent / link za preuzimanje uskoro",
+      btnDownload: "Preuzmi arhivu",
+      btnCopyHash: "Kopiraj SHA-256",
+      btnPending: "Link za preuzimanje uskoro",
       specCpuLabel: "Podržani procesori",
       specCpuValue: "Intel i AMD x86-64",
       specLoginLabel: "Nalog / Šifra",
@@ -107,8 +101,6 @@
         ["Deljeni folderi:", "Ako ih VMware isključi posle izbora \"I copied it\", uključi VM → Settings → Options → Shared Folders → Always enabled."],
         ["Apple ID:", "Pre prijave na iCloud / iMessage generiši sopstveni jedinstveni SMBIOS u EFI/OC/config.plist."]
       ],
-      trackersSummary: "Aktivni javni BitTorrent trackeri (24 proverenih uživo)",
-      trackersHint: "Nalepi u qBittorrent ili drugi klijent pri dodavanju trackera / seed-ovanju:",
       footerLeft: "o0o0o0o macOS Sequoia 15.8.3 (24H241) VMware VM",
       footerRight: "Zahtevi: VMware Workstation 17.6+, uključen VT-x / AMD-V, preporučeno 16 GB+ RAM-a"
     }
@@ -155,48 +147,16 @@
       archiveSize + " · " + t.metaSuffix.replace("{extracted}", extractedSize);
 
     actionsEl.innerHTML = "";
-    let count = 0;
 
-    if (cfg.magnet) {
-      count++;
+    if (cfg.downloadUrl) {
       const a = document.createElement("a");
       a.className = "btn btn-primary";
-      a.href = cfg.magnet;
-      a.textContent = t.btnMagnet;
-      actionsEl.appendChild(a);
-
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "btn";
-      copyBtn.textContent = t.btnCopyMagnet;
-      copyBtn.addEventListener("click", function () {
-        copyText(cfg.magnet, copyBtn, t.btnCopyMagnet, t.copiedBtn);
-      });
-      actionsEl.appendChild(copyBtn);
-    }
-
-    if (cfg.torrentFile) {
-      count++;
-      const a = document.createElement("a");
-      a.className = count === 1 ? "btn btn-primary" : "btn";
-      a.href = cfg.torrentFile;
-      a.setAttribute("download", "");
-      a.textContent = t.btnTorrent;
-      actionsEl.appendChild(a);
-    }
-
-    if (cfg.gdrive) {
-      count++;
-      const a = document.createElement("a");
-      a.className = count === 1 ? "btn btn-primary" : "btn";
-      a.href = cfg.gdrive;
+      a.href = cfg.downloadUrl;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = t.btnGdrive;
+      a.textContent = t.btnDownload;
       actionsEl.appendChild(a);
-    }
-
-    if (count === 0) {
+    } else {
       const span = document.createElement("span");
       span.className = "btn btn-pending";
       span.textContent = t.btnPending;
@@ -204,6 +164,15 @@
     }
 
     if (cfg.sha256) {
+      const copyHashBtn = document.createElement("button");
+      copyHashBtn.type = "button";
+      copyHashBtn.className = "btn";
+      copyHashBtn.textContent = t.btnCopyHash;
+      copyHashBtn.addEventListener("click", function () {
+        copyText(cfg.sha256, copyHashBtn, t.btnCopyHash, t.copiedBtn);
+      });
+      actionsEl.appendChild(copyHashBtn);
+
       hashEl.hidden = false;
       hashEl.innerHTML = "";
       const label = document.createElement("strong");

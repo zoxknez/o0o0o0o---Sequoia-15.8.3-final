@@ -428,46 +428,6 @@ h1 {
   color: var(--text);
 }
 
-/* Trackers collapsible */
-.trackers-details {
-  margin-top: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.9rem 1.2rem;
-}
-
-.trackers-details summary {
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text);
-  user-select: none;
-}
-
-.trackers-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0.85rem 0 0.5rem;
-  color: var(--muted);
-  font-size: 0.86rem;
-}
-
-.trackers-pre {
-  margin: 0;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  background: #0a0e13;
-  border: 1px solid var(--border);
-  color: #cfe0f4;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  overflow-x: auto;
-}
-
 /* Footer */
 .footer {
   padding: 2rem 0 2.75rem;
