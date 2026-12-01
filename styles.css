@@ -224,13 +224,14 @@ h1 {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #7c3aed);
-  border-color: transparent;
+  background: #0071e3;
+  border-color: rgba(255, 255, 255, 0.14);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.08);
+  background: #0077ed;
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .btn-pending {
