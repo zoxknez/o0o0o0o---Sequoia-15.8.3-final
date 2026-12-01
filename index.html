@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>o0o0o0o macOS Sequoia 15.8.3 – VMware VM (Intel &amp; AMD)</title>
+  <meta name="description" content="Ready-to-run macOS Sequoia 15.8.3 (24H241) VMware Workstation VM via OpenCore 1.0.8 for Intel and AMD CPUs without unlocker.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo.svg" alt="o0o0o0o">
+        <span class="brand-sep">/</span>
+        <span class="brand-text" data-i18n="brandTitle">macOS Sequoia 15.8.3 VM</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="sr" aria-pressed="false">SR</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span data-i18n="badgeText">macOS Sequoia 15.8.3 (24H241) · OpenCore 1.0.8 · No Unlocker</span>
+      </div>
+
+      <h1 data-i18n="heroTitle">macOS Sequoia 15.8.3 Ready-to-Run VMware VM</h1>
+      <p class="subtitle" data-i18n="heroSubtitle">
+        Pre-installed, tuned, and slimmed VMware Workstation image for both Intel and AMD CPUs. Boots through OpenCore 1.0.8 on unmodified VMware Workstation 17.6+ / 25H2 / 26.
+      </p>
+
+      <div class="download-card">
+        <div class="download-top">
+          <div class="file-meta">
+            <div class="file-name" id="archiveName">o0o0o0o-Sequoia.rar</div>
+            <div class="file-sizes" id="archiveMeta">22.05 GiB (23.68 GB) · 30.53 GB extracted</div>
+          </div>
+          <div class="download-actions" id="downloadActions"></div>
+        </div>
+        <div class="hash-row" id="hashRow" hidden></div>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-pill">
+          <div class="spec-label" data-i18n="specCpuLabel">Host Support</div>
+          <div class="spec-value" data-i18n="specCpuValue">Intel &amp; AMD x86-64</div>
+        </div>
+        <div class="spec-pill">
+          <div class="spec-label" data-i18n="specLoginLabel">Account / Password</div>
+          <div class="spec-value" data-i18n="specLoginValue">o0o0o0o / 123 (Auto-login)</div>
+        </div>
+        <div class="spec-pill">
+          <div class="spec-label" data-i18n="specHwLabel">Default VM Specs</div>
+          <div class="spec-value">4 vCPU · 8 GB RAM · iMac20,1</div>
+        </div>
+        <div class="spec-pill">
+          <div class="spec-label" data-i18n="specSnapLabel">Clean Snapshot</div>
+          <div class="spec-value">o0o0o0o - Sequoia 15.8.3 final</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="galleryTitle">Screenshots</h2>
+      <div class="gallery">
+        <figure class="shot-card" data-full="assets/boot.png" data-caption-key="shotBoot" tabindex="0" role="button">
+          <img class="shot-thumb" src="assets/boot.png" alt="Apple boot screen">
+          <figcaption class="shot-caption" data-i18n="shotBoot">Clean OpenCore boot</figcaption>
+        </figure>
+        <figure class="shot-card" data-full="assets/desktop.jpg" data-caption-key="shotDesktop" tabindex="0" role="button">
+          <img class="shot-thumb" src="assets/desktop.jpg" alt="macOS Sequoia desktop">
+          <figcaption class="shot-caption" data-i18n="shotDesktop">macOS Sequoia 15.8.3 desktop</figcaption>
+        </figure>
+        <figure class="shot-card" data-full="assets/about.jpg" data-caption-key="shotAbout" tabindex="0" role="button">
+          <img class="shot-thumb" src="assets/about.jpg" alt="About This Mac">
+          <figcaption class="shot-caption" data-i18n="shotAbout">About This Mac — iMac20,1 · 15.8.3</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="stepsTitle">Quick Start (3 Steps)</h2>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1Title">Extract to an SSD</h3>
+          <p data-i18n="step1Text">Unpack the archive to a local SSD folder (30.53 GB extracted). Do not run the VM from inside the archive.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2Title">Run Setup Script</h3>
+          <p data-i18n="step2Text">Detects Intel vs AMD CPU and updates the shared folder path automatically:</p>
+          <div class="code-box">
+            <code id="setupCmd">powershell -ExecutionPolicy Bypass -File .\o0o0o0o-setup.ps1</code>
+            <button class="btn btn-copy" type="button" data-copy-target="setupCmd" data-i18n="copyBtn">Copy</button>
+          </div>
+        </article>
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3Title">Open in VMware</h3>
+          <p data-i18n="step3Text">Open macos.vmx in VMware Workstation 17.6+ / 25H2 / 26, power on, and select "I copied it" when asked.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <article class="info-card">
+          <h3 data-i18n="fixesTitle">What Was Fixed &amp; Configured</h3>
+          <ul class="clean-list" id="fixesList"></ul>
+        </article>
+        <article class="info-card">
+          <h3 data-i18n="notesTitle">Included Tools &amp; Notes</h3>
+          <ul class="clean-list" id="notesList"></ul>
+        </article>
+      </div>
+
+      <details class="trackers-details">
+        <summary data-i18n="trackersSummary">Working Public BitTorrent Trackers (24 live-tested)</summary>
+        <div class="trackers-bar">
+          <span data-i18n="trackersHint">Paste into qBittorrent / your client if re-seeding or adding trackers:</span>
+          <button class="btn btn-copy" type="button" data-copy-target="trackersPre" data-i18n="copyBtn">Copy</button>
+        </div>
+        <pre class="trackers-pre" id="trackersPre">udp://tracker.ducks.party:1984/announce
+udp://tracker.opentrackr.org:1337/announce
+udp://tracker.qu.ax:6969/announce
+udp://tracker-udp.gbitt.info:80/announce
+udp://tracker.peerfect.org:6969/announce
+udp://open.stealth.si:80/announce
+udp://tracker.nyaa.vc:6969/announce
+udp://tracker.torrent.eu.org:451/announce
+udp://tracker.corpscorp.online:80/announce
+udp://tracker.bittor.pw:1337/announce
+udp://tracker.gmi.gd:6969/announce
+udp://exodus.desync.com:6969/announce
+udp://explodie.org:6969/announce
+udp://open.demonii.com:1337/announce
+udp://tracker2.dler.org:80/announce
+udp://open.tracker.cl:1337/announce
+udp://retracker01-msk-virt.corbina.net:80/announce
+http://tracker.renfei.net:8080/announce
+http://tracker.dler.org:6969/announce
+http://tracker.dler.com:6969/announce
+https://tracker.7471.top:443/announce
+https://t.213891.xyz:443/announce
+https://1.tracker.eu.org:443/announce
+https://tracker.foreverpirates.co:443/announce</pre>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <span data-i18n="footerLeft">o0o0o0o macOS Sequoia 15.8.3 (24H241) VMware VM</span>
+      <span data-i18n="footerRight">Requirements: VMware Workstation 17.6+, VT-x / AMD-V enabled, 16 GB+ host RAM recommended</span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
